@@ -38,8 +38,7 @@ static void AgregarTarea(List<Tarea> tareas)
     Console.WriteLine("Tarea agregada.");
 }
 static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
-static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
-static void EliminarTarea(List<Tarea> tareas)
+static void MarcarHecha(List<Tarea> tareas)
 {
     Console.Write("Número de la tarea: ");
     if (!int.TryParse(Console.ReadLine(), out int n) || n < 1 || n > tareas.Count)
@@ -48,6 +47,10 @@ static void EliminarTarea(List<Tarea> tareas)
         return;
     }
 
+    tareas[n - 1].Hecha = true;
+    Console.WriteLine("Tarea marcada como hecha.");
+}
+static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
     tareas.RemoveAt(n - 1);
     Console.WriteLine("Tarea eliminada.");
 }
