@@ -22,7 +22,6 @@ while (!salir)
     }
 }
 
-
 static void AgregarTarea(List<Tarea> tareas)
 {
     Console.Write("Nombre de la tarea: ");
