@@ -37,7 +37,22 @@ static void AgregarTarea(List<Tarea> tareas)
     tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     Console.WriteLine("Tarea agregada.");
 }
-static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
+static void ListarTareas(List<Tarea> tareas)
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas.");
+        return;
+    }
+
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    for (int i = 0; i < ordenadas.Count; i++)
+    {
+        var t = ordenadas[i];
+        string estado = t.Hecha ? "[X]" : "[ ]";
+        Console.WriteLine($"{i + 1}. {estado} (P{t.Prioridad}) {t.Nombre}");
+    }
+}
 static void MarcarHecha(List<Tarea> tareas)
 {
     Console.Write("Número de la tarea: ");
@@ -50,7 +65,15 @@ static void MarcarHecha(List<Tarea> tareas)
     tareas[n - 1].Hecha = true;
     Console.WriteLine("Tarea marcada como hecha.");
 }
-static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
+static void EliminarTarea(List<Tarea> tareas)
+{
+    Console.Write("Número de la tarea: ");
+    if (!int.TryParse(Console.ReadLine(), out int n) || n < 1 || n > tareas.Count)
+    {
+        Console.WriteLine("Número inválido.");
+        return;
+    }
+
     tareas.RemoveAt(n - 1);
     Console.WriteLine("Tarea eliminada.");
 }
