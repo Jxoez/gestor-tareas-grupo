@@ -23,7 +23,22 @@ while (!salir)
 }
 
 static void AgregarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
-static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
+static void ListarTareas(List<Tarea> tareas)
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas.");
+        return;
+    }
+
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    for (int i = 0; i < ordenadas.Count; i++)
+    {
+        var t = ordenadas[i];
+        string estado = t.Hecha ? "[X]" : "[ ]";
+        Console.WriteLine($"{i + 1}. {estado} (P{t.Prioridad}) {t.Nombre}");
+    }
+}
 static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente."); }
 
